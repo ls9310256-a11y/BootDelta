@@ -1,0 +1,11 @@
+/dist/
+/out/
+/bin/
+/obj/
+*.user
+*.bootdelta.json
+*.pdb
+*.exe
+.vs/
+.vscode/
+Thumbs.db
