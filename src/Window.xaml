@@ -1,0 +1,188 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BootDelta" Width="1112" Height="758" MinWidth="870" MinHeight="570"
+        Background="#F5F7F8" Foreground="#19353E" FontFamily="Segoe UI, Microsoft YaHei UI"
+        FontSize="13" WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#264851"/>
+      <Setter Property="BorderBrush" Value="#D4DFE1"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Name="Box" CornerRadius="6" Padding="{TemplateBinding Padding}"
+                    Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#11AD94"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value="0.75"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Nav" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Padding" Value="11,6"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Margin" Value="0,0,6,0"/>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border Name="RowBox" BorderBrush="#E9EFF0" BorderThickness="0,0,0,1"
+                    Background="White" Padding="16,0">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="RowBox" Property="Background" Value="#F4FAF9"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="RowBox" Property="Background" Value="#E5F5F2"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Small" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#647A82"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+    <Style x:Key="Strong" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+  </Window.Resources>
+  <Grid Background="#F5F7F8">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="#102E38" Padding="28,18,28,23">
+      <StackPanel>
+        <DockPanel LastChildFill="False">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Viewbox Width="31" Height="31" Margin="0,0,11,0">
+              <Canvas Width="32" Height="32">
+                <Path Fill="#64E5C5" Data="M 1 27 L 15 3 L 21 3 L 7 27 Z M 11 27 L 23 7 L 26 13 L 18 27 Z"/>
+                <Path Fill="#FFFFFF" Data="M 22 27 L 28 17 L 32 27 Z"/>
+              </Canvas>
+            </Viewbox>
+            <TextBlock Text="BootDelta" Foreground="White" FontSize="21" FontWeight="SemiBold"/>
+            <TextBlock Text="0.1.0" Foreground="#9AB8C0" FontSize="12" Margin="10,9,0,0"/>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Ellipse Width="7" Height="7" Fill="#64E5C5" Margin="0,0,7,0"/>
+            <TextBlock Name="ReadOnly" Foreground="#BFDFD9" VerticalAlignment="Center" Margin="0,0,19,0"/>
+            <Button Name="Lang" Padding="10,4" Background="#20404B" BorderBrush="#42616B" Foreground="#F7FEFF"/>
+          </StackPanel>
+        </DockPanel>
+        <Grid Margin="0,22,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel Margin="0,0,12,0">
+            <TextBlock Name="TitleLine" FontSize="24" FontWeight="SemiBold" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Name="When" Foreground="#B6D3D7" FontSize="13" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Name="Refresh" Background="#102E38" BorderBrush="#42636D" Foreground="White"/>
+            <Button Name="Save" Margin="9,0" Background="#204650" BorderBrush="#42636D" Foreground="White"/>
+            <Button Name="Load" Background="#69E6C7" Foreground="#103C3B" BorderBrush="#69E6C7"/>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Grid Grid.Row="1" Margin="28,18,28,14">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel LastChildFill="False">
+        <StackPanel Orientation="Horizontal">
+          <Button Name="ShowAll" Style="{StaticResource Nav}"/>
+          <Button Name="ShowConfig" Style="{StaticResource Nav}"/>
+          <Button Name="ShowStatus" Style="{StaticResource Nav}"/>
+          <Button Name="ShowUnclear" Style="{StaticResource Nav}"/>
+        </StackPanel>
+        <Button Name="Reset" DockPanel.Dock="Right" Background="White" Padding="11,5"/>
+      </DockPanel>
+      <Grid Grid.Row="1" Margin="0,13,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Border Background="White" CornerRadius="6" Padding="12,7" BorderBrush="#D3DFE2" BorderThickness="1">
+          <DockPanel>
+            <Path Stroke="#45616A" StrokeThickness="1.6" Width="20" Height="17" Margin="0,0,7,0"
+                  Data="M12,7 A5.3,5.3,0,1,1,1.4,7 A5.3,5.3,0,1,1,12,7 M11,11 L16,16"/>
+            <Grid>
+              <TextBlock Name="Hint" Foreground="#71848B" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              <TextBox Name="Find" BorderThickness="0" Background="Transparent" FontSize="14" Foreground="#19353E" VerticalContentAlignment="Center"/>
+            </Grid>
+          </DockPanel>
+        </Border>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="14,0,0,0">
+          <Button Name="AllTypes" Style="{StaticResource Nav}"/>
+          <Button Name="Services" Style="{StaticResource Nav}"/>
+          <Button Name="Tasks" Style="{StaticResource Nav}"/>
+          <Button Name="Runs" Style="{StaticResource Nav}" Margin="0"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="2" BorderBrush="#D9E3E6" BorderThickness="1" Background="White" Margin="28,0" CornerRadius="8">
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="36"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Background="#E9EFF1" CornerRadius="7,7,0,0">
+          <Grid Margin="16,0,33,0" VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="120"/><ColumnDefinition Width="1.22*"/>
+              <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Name="ColTag" Style="{StaticResource Small}"/>
+            <TextBlock Name="ColName" Grid.Column="1" Style="{StaticResource Small}"/>
+            <TextBlock Name="ColOld" Grid.Column="2" Style="{StaticResource Small}"/>
+            <TextBlock Name="ColNew" Grid.Column="3" Style="{StaticResource Small}"/>
+          </Grid>
+        </Border>
+        <ListBox Name="Rows" Grid.Row="1" BorderThickness="0" ScrollViewer.VerticalScrollBarVisibility="Visible"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingStackPanel.VirtualizationMode="Recycling">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Height="62" ToolTip="{Binding Details}" ToolTipService.ShowDuration="25000">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="120"/><ColumnDefinition Width="1.22*"/>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border CornerRadius="5" Padding="8,4" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{Binding Tint}">
+                  <TextBlock Text="{Binding Tag}" FontSize="12" Foreground="{Binding Ink}" FontWeight="SemiBold"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,14,0">
+                  <TextBlock Text="{Binding Label}" Style="{StaticResource Strong}"/>
+                  <TextBlock Text="{Binding Source}" Style="{StaticResource Small}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,14,0">
+                  <TextBlock Text="{Binding Previous}" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding PreviousSub}" Style="{StaticResource Small}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="0,0,8,0">
+                  <TextBlock Text="{Binding Setting}" Style="{StaticResource Strong}"/>
+                  <TextBlock Text="{Binding Activity}" Style="{StaticResource Small}" Margin="0,3,0,0"/>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Name="Empty" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#547078" FontSize="15"/>
+        <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="#D9E3E6" Padding="16,10">
+          <TextBlock Name="Foot" TextWrapping="Wrap" FontSize="12" Foreground="#435F69"/>
+        </Border>
+      </Grid>
+    </Border>
+    <DockPanel Grid.Row="3" LastChildFill="True" Margin="28,12,28,14">
+      <Button Name="Demo" DockPanel.Dock="Right" Padding="10,4" Margin="12,0,0,0"/>
+      <TextBlock Name="StatusLine" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#4F6872" FontSize="12"/>
+    </DockPanel>
+  </Grid>
+</Window>
